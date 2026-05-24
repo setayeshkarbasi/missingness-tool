@@ -60,7 +60,7 @@ pip install pandas numpy scipy plotly streamlit
 streamlit run app.py
 ```
 
-Open http://localhost:8501 — the demo dataset loads automatically.
+Open https://missingness-diagnostician.streamlit.app — the demo dataset loads automatically.
 
 ---
 
