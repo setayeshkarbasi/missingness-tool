@@ -210,3 +210,39 @@ def diagnose_column(df, target_col):
         "significant_correlations": significant_cors,
         "ttest_results": ttest_results,
     }
+
+
+def apply_imputation(df, target_col, method):
+    df_copy = df.copy()
+    col = df_copy[target_col]
+
+    if method == "listwise":
+        df_copy = df_copy.dropna(subset=[target_col])
+    elif method == "mean":
+        df_copy[target_col] = col.fillna(col.mean())
+    elif method == "median":
+        df_copy[target_col] = col.fillna(col.median())
+    elif method == "mode":
+        df_copy[target_col] = col.fillna(col.mode()[0])
+
+    return df_copy
+
+
+def compare_stats(df, target_col, method):
+    original = df[target_col].dropna()
+    imputed_df = apply_imputation(df, target_col, method)
+    imputed = imputed_df[target_col].dropna()
+
+    return {
+        "method": method,
+        "original_mean": round(original.mean(), 3),
+        "imputed_mean": round(imputed.mean(), 3),
+        "original_std": round(original.std(), 3),
+        "imputed_std": round(imputed.std(), 3),
+        "original_min": round(original.min(), 3),
+        "imputed_min": round(imputed.min(), 3),
+        "original_max": round(original.max(), 3),
+        "imputed_max": round(imputed.max(), 3),
+        "original_n": len(original),
+        "imputed_n": len(imputed),
+    }
