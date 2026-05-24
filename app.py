@@ -17,7 +17,10 @@ if use_demo:
 else:
     uploaded = st.sidebar.file_uploader("Upload your CSV", type="csv")
     if uploaded:
-        df = pd.read_csv(uploaded)
+        try:
+        df = pd.read_csv(uploaded, encoding="utf-8")
+    except UnicodeDecodeError:
+        df = pd.read_csv(uploaded, encoding="latin-1")
         st.sidebar.success(f"Loaded: {df.shape[0]} rows, {df.shape[1]} columns")
     else:
         st.info("Upload a CSV file or use the demo dataset.")
