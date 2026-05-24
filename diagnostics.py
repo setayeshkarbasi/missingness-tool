@@ -43,3 +43,35 @@ if __name__ == "__main__":
     print(df.isnull().sum())
     print("\nMissing percentages:")
     print((df.isnull().sum() / len(df) * 100).round(1))
+
+
+def get_missing_indicators(df):
+    indicators = {}
+    for col in df.columns:
+        if df[col].isnull().any():
+            indicators[col] = df[col].isnull().astype(int)
+    return pd.DataFrame(indicators)
+
+
+def scan_missing(df):
+    results = []
+    for col in df.columns:
+        n_missing = df[col].isnull().sum()
+        pct_missing = round(n_missing / len(df) * 100, 1)
+        dtype = "categorical" if df[col].dtype == "object" else "numeric"
+        if pct_missing == 0:
+            status = "ok"
+        elif pct_missing < 10:
+            status = "low"
+        elif pct_missing < 30:
+            status = "moderate"
+        else:
+            status = "high"
+        results.append({
+            "column": col,
+            "missing_count": n_missing,
+            "missing_pct": pct_missing,
+            "type": dtype,
+            "status": status
+        })
+    return pd.DataFrame(results)
